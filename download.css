@@ -1,0 +1,173 @@
+/* Reset & padrão */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Orbitron', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    color: white;
+    background:
+        linear-gradient(rgba(0,0,0,.7), rgba(0,0,0,.7)),
+        url('/imagens/tela\ de\ fundo.png') center/cover fixed;
+}
+
+.background-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.6);
+    z-index: -1;
+}
+
+/* Header */
+.header {
+    background: white;
+    color: black;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.logo h1 {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.arrow {
+    font-size: 22px;
+}
+
+.menu a {
+    margin-left: 20px;
+    text-decoration: none;
+    color: black;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.menu a:hover {
+    opacity: .7;
+}
+
+/* Conteúdo principal */
+.download-container {
+    flex: 1;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.download-container h2 {
+    font-size: 2.4rem;
+    margin-bottom: 15px;
+    color: white; /* Sem degradê */
+    -webkit-text-fill-color: white;
+    background: none;
+}
+
+.download-container p {
+    color: #ccc;
+    font-size: 1.1rem;
+    margin-bottom: 35px;
+}
+
+/* Opções */
+.download-options {
+    width: 100%;
+    max-width: 950px;
+    margin: 0 auto;
+    display: grid;
+    gap: 25px;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+}
+
+.option {
+    background: rgba(0,0,0,.7);
+    padding: 28px 20px;
+    border-radius: 14px;
+    text-decoration: none;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border: 2px solid transparent;
+    transition: none;
+}
+
+/* Remove efeitos */
+.option::before {
+    content: none;
+}
+
+.platform-icon {
+    width: 80px;
+    margin-bottom: 12px;
+    filter: brightness(0) invert(1);
+}
+
+.option:hover {
+    transform: none;
+    border-color: transparent;
+    box-shadow: none;
+}
+
+.option:hover .platform-icon {
+    transform: none;
+    filter: brightness(0) invert(1);
+}
+
+.pc:hover,
+.ps:hover,
+.xbox:hover,
+.switch:hover {
+    border-color: transparent;
+    box-shadow: none;
+}
+
+/* Footer */
+footer {
+    background: white;
+    padding: 20px;
+    position: relative;
+    color: black;
+    box-shadow: 0 -1px 4px rgba(0,0,0,.1);
+}
+
+footer p {
+    font-weight: bold;
+}
+
+.controller-icon {
+    width: 30px;
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    filter: brightness(0) invert(1);
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+    .header {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .logo h1 {
+        font-size: 20px;
+    }
+
+    .platform-icon {
+        width: 60px;
+    }
+}
